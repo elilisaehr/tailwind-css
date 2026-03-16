@@ -53,6 +53,40 @@ Open the URL shown in the terminal to see the Pricing page. Change a token in `s
 
 ---
 
+## Themes (light / dark)
+
+This project ships with **light** (default) and **dark** themes.
+
+- **Where themes are defined**: `src/index.css`
+  - Tokens are declared once in `@theme` (so Tailwind can generate classes like `bg-surface`, `text-text-primary`, `bg-btn-primary`, etc.).
+  - The dark theme works by **overriding those same CSS variables** under `html[data-theme="dark"]`.
+
+### How to switch themes
+
+- **Force dark theme**:
+  - In DevTools console:
+
+```js
+document.documentElement.dataset.theme = "dark";
+localStorage.setItem("theme", "dark");
+```
+
+- **Force light theme**:
+
+```js
+document.documentElement.removeAttribute("data-theme");
+localStorage.setItem("theme", "light");
+```
+
+- **Reset to system preference** (uses `prefers-color-scheme` on next load):
+
+```js
+localStorage.removeItem("theme");
+location.reload();
+```
+
+---
+
 ## Project structure
 
 All application code lives in **`src/`**:
